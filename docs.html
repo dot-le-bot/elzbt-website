@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: ELZBT for Zoom · ELZBT AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">ELZBT AI</a>
+<nav><a href="docs.html">Docs</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main>
+<h1>ELZBT for Zoom</h1>
+<p>The ELZBT app for Zoom lets your ELZBT assistant take notes in Zoom meetings you attend. Its notetaker records the meeting and gives your organization's invitees a transcript and notes.</p>
+<p><strong>Coming soon:</strong> joining only on your behalf while you are in the meeting and leaving when you leave, and a recording notice in the meeting chat. Until then, the notetaker joins the meetings described below.</p>
+
+<h2>Before you start</h2>
+<ul>
+<li>Your organization uses ELZBT, and you can sign in to it.</li>
+<li>You have a Zoom account. A free account works.</li>
+</ul>
+
+<h2>Adding the app</h2>
+<ol>
+<li>Sign in to ELZBT and open the <strong>Connections</strong> page.</li>
+<li>Click <strong>Connect Zoom</strong>.</li>
+<li>Sign in to Zoom if Zoom asks you to.</li>
+<li>Read what the app asks for, then click <strong>Allow</strong>.</li>
+<li>Zoom sends you back to the Connections page, which now shows Zoom as <strong>Connected</strong>.</li>
+</ol>
+<p>The app asks for your Zoom user ID (<code>user:read:user</code>) and for permission to let the notetaker join meetings on your behalf (<code>user:read:token</code>). It does not ask to read your meetings list, contacts or cloud recordings.</p>
+
+<h2>Using the app</h2>
+<ul>
+<li><strong>Which meetings.</strong> The notetaker joins meetings on your connected calendar that have a Zoom link and that someone at your organization has accepted. You can also send ELZBT a meeting link and ask it to join.</li>
+<li><strong>Keeping it out.</strong> Add <code>#nobot</code> to a meeting's title or description, or mark the meeting private. Either keeps the notetaker out.</li>
+<li><strong>In the meeting.</strong> The notetaker joins as a visible participant named as a notetaker. The host can remove it at any time. Coming soon: it will join only after you join, leave when you leave, and post a notice in the meeting chat that the meeting is being recorded.</li>
+<li><strong>After the meeting.</strong> The transcript, participant list and notes appear in ELZBT for your organization's invitees. The video recording is available for 30 days, then deleted.</li>
+</ul>
+
+<h2>Removing the app</h2>
+<p>Use either of these:</p>
+<ul>
+<li>In ELZBT: open <strong>Connections</strong> and click <strong>Disconnect</strong> next to Zoom.</li>
+<li>In Zoom: sign in at <a href="https://marketplace.zoom.us">marketplace.zoom.us</a>, open <strong>Manage</strong>, then <strong>Added Apps</strong>, and click <strong>Remove</strong> next to ELZBT.</li>
+</ul>
+<p><strong>What happens to your data:</strong> your Zoom connection and its authorization tokens are deleted right away, and the notetaker stops joining your Zoom meetings. Notes from meetings already recorded stay with your organization under the retention rules in our <a href="privacy.html">Privacy Policy</a>, and the video is still deleted 30 days after its meeting. To have them deleted sooner, write to <a href="mailto:privacy@elzbt.com">privacy@elzbt.com</a>.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>The notetaker didn't join.</strong> Check that Zoom shows as Connected on the Connections page, that the meeting is on your connected calendar with a Zoom link, and that it isn't marked private or tagged <code>#nobot</code>.</li>
+<li><strong>Connections says "Needs reconnecting".</strong> Click Connect Zoom again and click Allow.</li>
+<li><strong>Still stuck?</strong> See <a href="support.html">Support</a>.</li>
+</ul>
+</main>
+<footer>© 2026 QANTM AI, LLC, doing business as ELZBT AI · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></footer>
+</body>
+</html>
