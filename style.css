@@ -16,3 +16,6 @@ th { font-weight: 600; }
 a { color: #0b57d0; }
 footer { border-top: 1px solid #e6e6e6; padding: 20px 32px; color: #666; font-size: 0.9em; text-align: center; }
 footer a { color: #666; }
+main.home { padding-top: 72px; }
+.cta { display: inline-block; padding: 10px 20px; border-radius: 6px; background: #1a1a1a; color: #fff; text-decoration: none; font-weight: 600; }
+.cta:hover { background: #000; text-decoration: none; }
