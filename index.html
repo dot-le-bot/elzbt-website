@@ -55,8 +55,87 @@
 
 <h2 id="beta">Sign up for the beta</h2>
 <p>We are opening the beta a few customers at a time, starting with executives, founders and EAs who use Google Workspace. Tell us a little about yourself and we will be in touch when there is a place for you.</p>
-<p><a class="cta" href="mailto:hello@elzbt.com?subject=ELZBT%20beta%20sign-up&amp;body=Name%3A%0D%0ACompany%20and%20role%3A%0D%0AAre%20you%20an%20executive%2C%20a%20founder%20or%20an%20EA%3F%0D%0AEmail%20and%20calendar%20(Google%20Workspace%20or%20Microsoft%20365)%3A%0D%0AHow%20would%20you%20like%20to%20reach%20your%20assistant%20(iMessage%2C%20Telegram%2C%20email)%3A%0D%0AWhat%20would%20you%20hand%20over%20first%3A%0D%0A">Sign up by email</a></p>
-<p class="meta">This opens an email to <a href="mailto:hello@elzbt.com">hello@elzbt.com</a> with a few questions filled in. We use your answers only to contact you about the beta, as our <a href="privacy.html">Privacy Policy</a> describes.</p>
+<form id="beta-form" class="signup">
+<label for="bf-name">Name</label>
+<input id="bf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+<label for="bf-email">Email</label>
+<input id="bf-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="bf-phone">Mobile number, starting with + and your country code</label>
+<input id="bf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+1 555 123 4567" required>
+<fieldset>
+<legend>Do you use an iPhone?</legend>
+<label><input type="radio" name="iphone" value="yes" required> Yes</label>
+<label><input type="radio" name="iphone" value="no"> No</label>
+</fieldset>
+<div class="hp" aria-hidden="true"><label for="bf-website">Leave this empty</label><input id="bf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="cta" type="submit">Sign up</button>
+</form>
+<p id="beta-status" class="status" role="status" aria-live="polite" tabindex="-1"></p>
+<p class="meta">We use your answers only to contact you about the beta, and we never sell them or add you to a mailing list. We keep them until the beta opens to you, or for 12 months, whichever comes first. To have them deleted, write to <a href="mailto:privacy@elzbt.com">privacy@elzbt.com</a>. See our <a href="privacy.html#beta">Privacy Policy</a>.</p>
+<script>
+(function () {
+  var form = document.getElementById("beta-form");
+  var status = document.getElementById("beta-status");
+  if (!form || !status || !window.fetch) return;
+  var ENDPOINT = "https://ea.aryalabs.net/public/beta-signup";
+  var FIELD_MESSAGES = {
+    name: "Please check your name.",
+    email: "Please check your email address.",
+    phone: "Please enter your mobile number starting with + and your country code, like +1 555 123 4567.",
+    iphone: "Please tell us whether you use an iPhone."
+  };
+  var FAILED = "Sorry, we couldn't send your sign-up. Please try again, or email hello@elzbt.com.";
+  function show(kind, text) {
+    status.className = "status " + kind;
+    status.textContent = text;
+    if (kind !== "sending") status.focus();
+  }
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var f = form.elements;
+    var choice = form.querySelector('input[name="iphone"]:checked');
+    var phone = f["phone"].value.trim();
+    if (phone.charAt(0) !== "+") { show("error", FIELD_MESSAGES.phone); f["phone"].focus(); return; }
+    var body = {
+      name: f["name"].value.trim(),
+      email: f["email"].value.trim(),
+      phone: phone,
+      iphone: choice ? choice.value === "yes" : null,
+      website: f["website"].value
+    };
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    show("sending", "Sending…");
+    fetch(ENDPOINT, {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        return { code: response.status, data: data || {} };
+      });
+    }).then(function (result) {
+      button.disabled = false;
+      if (result.code === 200 && result.data.ok === true) {
+        form.reset();
+        form.hidden = true;
+        show("ok", "Thank you. You're on the list, and we'll be in touch when there's a place for you.");
+      } else if (result.code === 400 && FIELD_MESSAGES[result.data.field]) {
+        show("error", FIELD_MESSAGES[result.data.field]);
+      } else if (result.code === 429) {
+        show("error", "Too many sign-ups from your connection just now. Please try again in a few minutes.");
+      } else {
+        show("error", FAILED);
+      }
+    }).catch(function () {
+      button.disabled = false;
+      show("error", FAILED);
+    });
+  });
+})();
+</script>
 </main>
 <footer>© 2026 QANTM AI, LLC, doing business as ELZBT AI · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></footer>
 </body>
