@@ -67,6 +67,12 @@
 <label><input type="radio" name="iphone" value="yes" required> Yes</label>
 <label><input type="radio" name="iphone" value="no"> No</label>
 </fieldset>
+<fieldset>
+<legend>Which email provider do you use?</legend>
+<label><input type="radio" name="email_provider" value="google" required> Google (Workspace or Gmail)</label>
+<label><input type="radio" name="email_provider" value="microsoft"> Microsoft (365 or Outlook)</label>
+<label><input type="radio" name="email_provider" value="other"> Other</label>
+</fieldset>
 <div class="hp" aria-hidden="true"><label for="bf-website">Leave this empty</label><input id="bf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button class="cta" type="submit">Sign up</button>
 </form>
@@ -82,7 +88,8 @@
     name: "Please check your name.",
     email: "Please check your email address.",
     phone: "Please enter your mobile number starting with + and your country code, like +1 555 123 4567.",
-    iphone: "Please tell us whether you use an iPhone."
+    iphone: "Please tell us whether you use an iPhone.",
+    email_provider: "Please tell us which email provider you use."
   };
   var FAILED = "Sorry, we couldn't send your sign-up. Please try again, or email hello@elzbt.com.";
   function show(kind, text) {
@@ -94,6 +101,7 @@
     event.preventDefault();
     var f = form.elements;
     var choice = form.querySelector('input[name="iphone"]:checked');
+    var provider = form.querySelector('input[name="email_provider"]:checked');
     var phone = f["phone"].value.trim();
     if (phone.charAt(0) !== "+") { show("error", FIELD_MESSAGES.phone); f["phone"].focus(); return; }
     var body = {
@@ -101,6 +109,7 @@
       email: f["email"].value.trim(),
       phone: phone,
       iphone: choice ? choice.value === "yes" : null,
+      email_provider: provider ? provider.value : null,
       website: f["website"].value
     };
     var button = form.querySelector('button[type="submit"]');
